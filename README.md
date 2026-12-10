@@ -103,8 +103,12 @@ Each disc tree needs its original disc-root files plus the installed files from 
 `SETUP.Z` is an InstallShield V3 archive that the preparation script does not unpack. Before running the script, extract it into each disc's `INSTALL/` directory, for example with [unshieldv3](https://github.com/wfr/unshieldv3), and move the files out of the `C&C95/` subdirectory it creates:
 
 ```sh
+git clone https://github.com/wfr/unshieldv3
+cmake -S unshieldv3 -B unshieldv3/build
+cmake --build unshieldv3/build
+
 cd /path/to/GDI/INSTALL
-unshieldv3 extract SETUP.Z .
+/path/to/unshieldv3/build/unshieldv3 extract SETUP.Z .
 mv 'C&C95'/* . && rmdir 'C&C95'
 ```
 
