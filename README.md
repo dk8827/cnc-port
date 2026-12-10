@@ -100,6 +100,16 @@ The asset preparation script copies the C&C Gold GDI and Nod disc trees from pat
 
 Each disc tree needs its original disc-root files plus the installed files from `INSTALL/SETUP.Z`, including `INSTALL/CONQUER.INI`, `CCLOCAL.MIX`, and `UPDATE.MIX`.
 
+`SETUP.Z` is an InstallShield V3 archive that the preparation script does not unpack. Before running the script, extract it into each disc's `INSTALL/` directory, for example with [unshieldv3](https://github.com/wfr/unshieldv3), and move the files out of the `C&C95/` subdirectory it creates:
+
+```sh
+cd /path/to/GDI/INSTALL
+unshieldv3 extract SETUP.Z .
+mv 'C&C95'/* . && rmdir 'C&C95'
+```
+
+Repeat for the Nod disc.
+
 Those directories are ignored by Git. The Android and iOS debug builds use the same local tree and bundle it only into generated debug artifacts. Do not commit the assets or distribute debug packages that contain them.
 
 ## Build From Source

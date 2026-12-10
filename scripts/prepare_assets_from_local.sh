@@ -40,6 +40,11 @@ validate_disc_root() {
     echo "$name source does not contain expected Command & Conquer data files" >&2
     exit 2
   fi
+
+  if [[ ! -f "$source_dir/INSTALL/CONQUER.INI" ]]; then
+    echo "$name source is missing INSTALL/CONQUER.INI: extract INSTALL/SETUP.Z into INSTALL/ first (see README, Game Data)" >&2
+    exit 2
+  fi
 }
 
 copy_disc() {
